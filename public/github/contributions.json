@@ -1,95 +1,58 @@
 {
   "username": "jondmarien",
-  "totalContributions": 8490,
-  "generatedAt": "2026-12-12T21:27:13.795Z",
+  "totalContributions": 8491,
+  "generatedAt": "2026-12-13T20:46:53.295Z",
   "monthLabels": [
     {
-      "weekIndex": 3,
+      "weekIndex": 2,
       "label": "Jan"
     },
     {
-      "weekIndex": 8,
+      "weekIndex": 7,
       "label": "Feb"
     },
     {
-      "weekIndex": 12,
+      "weekIndex": 11,
       "label": "Mar"
     },
     {
-      "weekIndex": 16,
+      "weekIndex": 15,
       "label": "Apr"
     },
     {
-      "weekIndex": 20,
+      "weekIndex": 19,
       "label": "May"
     },
     {
-      "weekIndex": 25,
+      "weekIndex": 24,
       "label": "Jun"
     },
     {
-      "weekIndex": 29,
+      "weekIndex": 28,
       "label": "Jul"
     },
     {
-      "weekIndex": 33,
+      "weekIndex": 32,
       "label": "Aug"
     },
     {
-      "weekIndex": 38,
+      "weekIndex": 37,
       "label": "Sep"
     },
     {
-      "weekIndex": 42,
+      "weekIndex": 41,
       "label": "Oct"
     },
     {
-      "weekIndex": 47,
+      "weekIndex": 46,
       "label": "Nov"
     },
     {
-      "weekIndex": 51,
+      "weekIndex": 50,
       "label": "Dec"
     }
   ],
   "weeks": [
-    [
-      {
-        "date": "2025-12-07",
-        "level": 2,
-        "count": 35
-      },
-      {
-        "date": "2025-12-08",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-09",
-        "level": 2,
-        "count": 43
-      },
-      {
-        "date": "2025-12-10",
-        "level": 1,
-        "count": 23
-      },
-      {
-        "date": "2025-12-11",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-12",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-13",
-        "level": 0,
-        "count": 0
-      }
-    ],
     [
       {
         "date": "2025-12-14",
@@ -2011,7 +1974,14 @@
       {
         "date": "2026-12-12",
         "level": 1,
-        "count": 2
+        "count": 3
+      }
+    ],
+    [
+      {
+        "date": "2026-12-13",
+        "level": 0,
+        "count": 0
       }
     ]
   ]
