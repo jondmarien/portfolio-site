@@ -1,95 +1,58 @@
 {
   "username": "jondmarien",
-  "totalContributions": 8599,
-  "generatedAt": "2026-12-19T11:23:54.028Z",
+  "totalContributions": 8648,
+  "generatedAt": "2026-12-20T11:30:20.505Z",
   "monthLabels": [
     {
-      "weekIndex": 2,
+      "weekIndex": 1,
       "label": "Jan"
     },
     {
-      "weekIndex": 7,
+      "weekIndex": 6,
       "label": "Feb"
     },
     {
-      "weekIndex": 11,
+      "weekIndex": 10,
       "label": "Mar"
     },
     {
-      "weekIndex": 15,
+      "weekIndex": 14,
       "label": "Apr"
     },
     {
-      "weekIndex": 19,
+      "weekIndex": 18,
       "label": "May"
     },
     {
-      "weekIndex": 24,
+      "weekIndex": 23,
       "label": "Jun"
     },
     {
-      "weekIndex": 28,
+      "weekIndex": 27,
       "label": "Jul"
     },
     {
-      "weekIndex": 32,
+      "weekIndex": 31,
       "label": "Aug"
     },
     {
-      "weekIndex": 37,
+      "weekIndex": 36,
       "label": "Sep"
     },
     {
-      "weekIndex": 41,
+      "weekIndex": 40,
       "label": "Oct"
     },
     {
-      "weekIndex": 46,
+      "weekIndex": 45,
       "label": "Nov"
     },
     {
-      "weekIndex": 50,
+      "weekIndex": 49,
       "label": "Dec"
     }
   ],
   "weeks": [
-    [
-      {
-        "date": "2025-12-14",
-        "level": 1,
-        "count": 9
-      },
-      {
-        "date": "2025-12-15",
-        "level": 1,
-        "count": 7
-      },
-      {
-        "date": "2025-12-16",
-        "level": 1,
-        "count": 20
-      },
-      {
-        "date": "2025-12-17",
-        "level": 1,
-        "count": 4
-      },
-      {
-        "date": "2025-12-18",
-        "level": 1,
-        "count": 5
-      },
-      {
-        "date": "2025-12-19",
-        "level": 1,
-        "count": 10
-      },
-      {
-        "date": "2025-12-20",
-        "level": 2,
-        "count": 32
-      }
-    ],
     [
       {
         "date": "2025-12-21",
@@ -284,7 +247,7 @@
       {
         "date": "2026-01-26",
         "level": 1,
-        "count": 3
+        "count": 5
       },
       {
         "date": "2026-01-27",
@@ -341,7 +304,7 @@
       {
         "date": "2026-02-06",
         "level": 1,
-        "count": 4
+        "count": 8
       },
       {
         "date": "2026-02-07",
@@ -585,12 +548,12 @@
       {
         "date": "2026-03-24",
         "level": 1,
-        "count": 3
+        "count": 4
       },
       {
         "date": "2026-03-25",
         "level": 1,
-        "count": 6
+        "count": 7
       },
       {
         "date": "2026-03-26",
@@ -780,7 +743,7 @@
       {
         "date": "2026-04-30",
         "level": 1,
-        "count": 16
+        "count": 21
       },
       {
         "date": "2026-05-01",
@@ -1002,7 +965,7 @@
       {
         "date": "2026-06-11",
         "level": 1,
-        "count": 26
+        "count": 28
       },
       {
         "date": "2026-06-12",
@@ -1810,8 +1773,8 @@
       },
       {
         "date": "2026-11-11",
-        "level": 2,
-        "count": 52
+        "level": 3,
+        "count": 60
       },
       {
         "date": "2026-11-12",
@@ -1922,7 +1885,7 @@
       {
         "date": "2026-12-02",
         "level": 2,
-        "count": 42
+        "count": 43
       },
       {
         "date": "2026-12-03",
@@ -1981,7 +1944,7 @@
       {
         "date": "2026-12-13",
         "level": 1,
-        "count": 16
+        "count": 19
       },
       {
         "date": "2026-12-14",
@@ -2011,7 +1974,14 @@
       {
         "date": "2026-12-19",
         "level": 1,
-        "count": 9
+        "count": 27
+      }
+    ],
+    [
+      {
+        "date": "2026-12-20",
+        "level": 1,
+        "count": 4
       }
     ]
   ]
