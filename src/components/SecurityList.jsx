@@ -28,7 +28,7 @@ export function SecurityList({ entries }) {
       <div className="security-summary">
         <div>
           <div className="security-eyebrow">research signal</div>
-          <p>CVEs, exploit analysis, labs, and writeups with direct security relevance.</p>
+          <p>CVEs, audit remediation, exploit analysis, labs, and writeups with direct security relevance.</p>
         </div>
         <div className="security-summary-stats" aria-label="Security research summary">
           <span>

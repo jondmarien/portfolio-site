@@ -87,8 +87,13 @@ Most portfolio updates should be data-only changes:
 - Add or edit projects in `src/data/projects.js`.
 - Add security research/writeups in `src/data/security.js`.
 - Add community and experience entries in `src/data/community.js`.
+- Edit resume content, resume tracks, and the downloadable PDF list in `src/data/resume.js`.
 
-Projects can be sorted in the UI and may include media, stats, links, and detail copy. Keep project rows evidence-led: use real artifacts, specific metrics, and direct links.
+Resume tracks in `src/data/resume.js` drive the Resume section switcher: each track owns its tagline, highlight metrics, skill groups, and PDF. Adding a track means adding an entry to `resume.tracks` plus the PDF under `public/resume/`. The `appsec` track must keep `href: '/resume/Jon_Marien_Resume.pdf'` so the canonical download path, `application/pdf` alternate links, and sitemap stay valid.
+
+Never publish a phone number in site content. The PDFs include one; the public page intentionally exposes email and social links only.
+
+Projects can be sorted in the UI and may include media, stats, links, and detail copy. Keep project rows evidence-led: use real artifacts, specific metrics, and direct links. Do not list forks of other people's projects as original work.
 
 Profile copy supports rich text fragments through `RichText.jsx`, including strong, italic, underline, accent, link, and tag treatments. Use this for targeted emphasis, not decorative formatting.
 

@@ -23,12 +23,13 @@ describe('seo', () => {
     const combined = `${seo.title} ${seo.description}`.toLowerCase();
 
     expect(combined).toMatch(/cto|resume/);
-    expect(combined).toMatch(/offsec|offensive|cve|ctf/);
+    expect(combined).toMatch(/appsec|pentest|burp|cve|ctf/);
     expect(combined).toMatch(/issessions|bearhacks/);
   });
 
   it('points social previews at a public OG image and resume PDF', () => {
     expect(seo.og.image).toMatch(/^https:\/\/www\.chron0\.tech\/og\//);
     expect(seo.resumePdf.href).toBe('/resume/Jon_Marien_Resume.pdf');
+    expect(seo.resumePdfs).toHaveLength(4);
   });
 });

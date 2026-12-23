@@ -9,7 +9,7 @@ describe('SecurityList', () => {
     const { container } = render(<SecurityList entries={securityResearch} />);
 
     expect(screen.getByText('research signal')).toBeInTheDocument();
-    expect(screen.getByText(/CVEs, exploit analysis, labs, and writeups/)).toBeInTheDocument();
+    expect(screen.getByText(/CVEs, audit remediation, exploit analysis, labs, and writeups/)).toBeInTheDocument();
     expect(screen.getByText('CVE-backed findings')).toBeInTheDocument();
     expect(screen.getByText('Hands-on labs')).toBeInTheDocument();
     expect(container.querySelector('.security-summary')).toBeTruthy();
@@ -21,6 +21,13 @@ describe('SecurityList', () => {
 
     expect(screen.getByText('The 7-Zip Vulnerability Discovery — CVE-2024-11477')).toBeInTheDocument();
     expect(screen.getByText(/Remote code execution research with real-world patching relevance/)).toBeInTheDocument();
+  });
+
+  it('surfaces the Datathon audit remediation as a security entry', () => {
+    render(<SecurityList entries={securityResearch} />);
+
+    expect(screen.getByText('Sheridan Datathon Check-In App — 23-Finding Audit')).toBeInTheDocument();
+    expect(screen.getByText(/Remediated every finding from the 2026 Station audit/)).toBeInTheDocument();
   });
 
   it("supports media previews for writeup collection entries", () => {

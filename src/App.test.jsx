@@ -22,11 +22,11 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'community' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 2, name: 'contact' })).not.toBeInTheDocument();
     const profileBadges = within(screen.getByLabelText('Profile badges')).getAllByText(
-      /offensive security|full-stack typescript|security engineering/i,
+      /builder \+ breaker|appsec|full-stack typescript/i,
     );
     expect(profileBadges).toHaveLength(3);
     expect(screen.getByLabelText('Profile badges')).not.toHaveTextContent(/\brun\b/i);
-    expect(screen.getByLabelText('Profile badges')).toHaveTextContent('./offensive security');
+    expect(screen.getByLabelText('Profile badges')).toHaveTextContent('./builder + breaker');
     expect(screen.getByText('It fits.')).toHaveClass('rich-text-accent');
     expect(screen.getByText('chrono')).toHaveClass('inline-tag');
   });
@@ -39,7 +39,6 @@ describe('App', () => {
     expect(screen.getByRole('radiogroup', { name: 'Sort projects' })).toBeInTheDocument();
     expect(projectNames(container).slice(0, 3)).toEqual(['Automotive Security Capstone', 'BearHacks Web Portals', 'Burpcord']);
   });
-
   it('keeps full contact paths visible in the sidebar', () => {
     render(<App />);
 
@@ -89,7 +88,7 @@ describe('App', () => {
   it('renders BearHacks backend work in profile and community sections', () => {
     render(<App />);
 
-    expect(screen.getByText(/FastAPI\/Supabase backend behind the BearHacks portals/)).toBeInTheDocument();
+    expect(screen.getByText(/co-chair and lead development for BearHacks/)).toBeInTheDocument();
     expect(screen.getByText('BearHacks Backend')).toBeInTheDocument();
     expect(screen.getByText(/Render-hosted API for BearHacks 2026/)).toBeInTheDocument();
     expect(screen.getByAltText('Portrait of Jon Marien')).toBeInTheDocument();
@@ -100,8 +99,8 @@ describe('App', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'resume' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'download pdf' })).toHaveAttribute('href', '/resume/Jon_Marien_Resume.pdf');
-    expect(screen.getByText(/Founding CTO/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /download pdf/i })).toHaveAttribute('href', '/resume/Jon_Marien_Resume.pdf');
+    expect(screen.getAllByText(/840 merged pull requests/).length).toBeGreaterThan(0);
     expect(screen.getAllByRole('link', { name: /see projects/i }).length).toBeGreaterThan(0);
   });
 
