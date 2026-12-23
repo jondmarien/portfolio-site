@@ -1,5 +1,6 @@
 import { ExternalLink } from './ExternalLink.jsx';
 import { RichText } from './RichText.jsx';
+import { formatDateRange } from '../lib/formatDateRange.js';
 
 export function ResumeSummary({ crossLinkLabel, entries }) {
   return (
@@ -9,29 +10,27 @@ export function ResumeSummary({ crossLinkLabel, entries }) {
           <div className="resume-org-header">
             {entry.href ? (
               <ExternalLink className="resume-org-name text-link" href={entry.href}>
-                {entry.organization}
+                {entry.title ?? entry.organization}
               </ExternalLink>
             ) : (
-              <div className="resume-org-name">{entry.organization}</div>
+              <div className="resume-org-name">{entry.title ?? entry.organization}</div>
             )}
-            {entry.dateRange ? (
-              <div className="resume-dates">
-                {entry.dateRange.start} – {entry.dateRange.end}
-              </div>
-            ) : null}
+            {entry.dateRange ? <div className="resume-dates">{formatDateRange(entry.dateRange)}</div> : null}
           </div>
           {entry.role ? <div className="resume-summary-role">{entry.role}</div> : null}
           {entry.stack ? <div className="resume-summary-stack">{entry.stack}</div> : null}
-          <ul className="resume-bullets">
-            {entry.bullets.map((bullet, index) => (
-              <li key={`${entry.id}-bullet-${index}`}>
-                <RichText parts={bullet} />
-              </li>
-            ))}
-          </ul>
+          {entry.bullets?.length ? (
+            <ul className="resume-bullets">
+              {entry.bullets.map((bullet, index) => (
+                <li key={`${entry.id}-bullet-${index}`}>
+                  <RichText parts={bullet} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
           {entry.crossLink ? (
             <a className="resume-crosslink text-link" href={entry.crossLink}>
-              {crossLinkLabel}
+              {entry.crossLinkLabel ?? crossLinkLabel}
             </a>
           ) : null}
         </article>

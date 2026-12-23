@@ -15,10 +15,24 @@ Content is data-driven so projects, security research, community entries, media,
 ## Main Sections
 
 - About: `whoami`, current focus, highlighted proof points, and profile badges.
-- Security research: CVEs, CTF writeups, labs, and blog links.
+- Security research: CVEs, audit remediations, CTF writeups, labs, and blog links.
 - Projects: sortable case-file style project rows, details flips, links, and media previews.
 - Community: hackathons, clubs, events, and leadership work.
+- Resume: a four-track resume panel (appsec, software, pentest, leadership) with per-track highlights, skills, a matching PDF download, and the full role history.
 - Contact: email and social links with visible hover/focus affordances.
+
+## Resume PDFs
+
+`src/data/resume.js` is the single source of truth for resume content. Each track points at a PDF under `public/resume/`:
+
+| Track | File |
+| --- | --- |
+| appsec (canonical default) | `Jon_Marien_Resume.pdf` |
+| software | `Jon_Marien_Resume_Software_Engineering.pdf` |
+| pentest | `Jon_Marien_Resume_Penetration_Testing.pdf` |
+| leadership | `Jon_Marien_Resume_Software_Engineering_Leadership.pdf` |
+
+The canonical `/resume/Jon_Marien_Resume.pdf` path is what SEO metadata, the `application/pdf` alternate link, and the sitemap point at, so keep that filename stable. Copy new PDFs byte-for-byte from the source export rather than re-encoding them.
 
 ## Scripts
 

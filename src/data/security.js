@@ -2,6 +2,17 @@ const cccHeroImage = new URL('../../assets/raw/images/ccc-hero.png', import.meta
 
 export const securityResearch = [
   {
+    id: 'datathon-audit-remediation',
+    title: 'Sheridan Datathon Check-In App — 23-Finding Audit',
+    href: 'https://github.com/gdgsheridan/QR-Code/pull/11',
+    type: 'AUDIT',
+    typeClass: 'audit',
+    description:
+      'Remediated every finding from the 2026 Station audit in one merged pull request: open redirect, spoofable rate limit, and role grants that skipped email verification.',
+    impact:
+      'Shipped a nonce-based Content Security Policy and closed the full finding set in a single reviewable change instead of a long tail of patches.',
+  },
+  {
     id: '7zip-cve-2024-11477',
     title: 'The 7-Zip Vulnerability Discovery — CVE-2024-11477',
     href: 'https://quartz.chron0.tech/ISSessions/Articles/24-25-Season/Fall-24/Session-5---2024-12-03/The-7-Zip-Vulnerability-Discovery-(CVE-2024-11477)',

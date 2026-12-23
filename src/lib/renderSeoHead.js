@@ -24,6 +24,12 @@ export function renderSeoHead() {
     `<link rel="icon" type="image/png" href="/chrono.png" />`,
     `<link rel="apple-touch-icon" href="/og/jon-marien.jpg" />`,
     `<link rel="alternate" type="application/pdf" href="${seo.resumePdf.href}" title="${escapeHtml(seo.resumePdf.title)}" />`,
+    ...seo.resumePdfs
+      .filter((pdf) => pdf.href !== seo.resumePdf.href)
+      .map(
+        (pdf) =>
+          `<link rel="alternate" type="application/pdf" href="${pdf.href}" title="${escapeHtml(pdf.title)}" />`,
+      ),
     `<link rel="me" href="https://github.com/jondmarien" />`,
     `<link rel="me" href="https://linkedin.com/in/jondmarien" />`,
     `<meta property="og:type" content="${seo.og.type}" />`,

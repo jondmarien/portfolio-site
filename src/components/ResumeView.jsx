@@ -1,24 +1,36 @@
-import { ResumeCompetencies } from './ResumeCompetencies.jsx';
+import { useState } from 'react';
+
+import { ResumeCredentials } from './ResumeCredentials.jsx';
 import { ResumeEducation } from './ResumeEducation.jsx';
 import { ResumeHeader } from './ResumeHeader.jsx';
+import { ResumeSkills } from './ResumeSkills.jsx';
 import { ResumeSummary } from './ResumeSummary.jsx';
 import { ResumeTimeline } from './ResumeTimeline.jsx';
 
 export function ResumeView({ resume }) {
+  const [activeTrackId, setActiveTrackId] = useState(resume.tracks[0].id);
+  const activeTrack = resume.tracks.find((track) => track.id === activeTrackId) ?? resume.tracks[0];
+
   return (
     <div className="resume-view">
-      <ResumeHeader resume={resume} />
+      <ResumeHeader activeTrack={activeTrack} onSelectTrack={setActiveTrackId} resume={resume} />
+      <ResumeSubsection title="technical skills">
+        <ResumeSkills skills={activeTrack.skills} trackLabel={activeTrack.label} />
+      </ResumeSubsection>
       <ResumeSubsection title="experience">
         <ResumeTimeline entries={resume.experience} />
       </ResumeSubsection>
-      <ResumeSubsection title="community">
-        <ResumeSummary crossLinkLabel="see community →" entries={resume.communitySummary} />
+      <ResumeSubsection title="leadership & community">
+        <ResumeSummary crossLinkLabel="see community →" entries={resume.leadership} />
       </ResumeSubsection>
-      <ResumeSubsection title="projects">
-        <ResumeSummary crossLinkLabel="see projects →" entries={resume.projectSummary} />
+      <ResumeSubsection title="security projects">
+        <ResumeSummary crossLinkLabel="see projects →" entries={resume.securityProjects} />
       </ResumeSubsection>
-      <ResumeSubsection title="core competencies">
-        <ResumeCompetencies competencies={resume.competencies} />
+      <ResumeSubsection title="software projects">
+        <ResumeSummary crossLinkLabel="see projects →" entries={resume.softwareProjects} />
+      </ResumeSubsection>
+      <ResumeSubsection title="certifications & awards">
+        <ResumeCredentials awards={resume.awards} certifications={resume.certifications} />
       </ResumeSubsection>
       <ResumeSubsection title="education">
         <ResumeEducation education={resume.education} />

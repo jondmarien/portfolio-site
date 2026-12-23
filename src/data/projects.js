@@ -1,27 +1,42 @@
 const featuredProjectOrder = [
   'fantasy-ctf',
   'd-sports',
+  'datathon-check-in',
   'nexus-c2',
   'automotive-security-capstone',
-  'memoryanalysis-powershell',
   'burpcord',
+  'memoryanalysis-powershell',
   'bearhacks-web-portals',
 ];
 
-const archiveProjectOrder = ['link-shortener', 'qrcoder', 'mediacoder', 'ctfd-live-scoreboard'];
+const archiveProjectOrder = [
+  'link-shortener',
+  'ai-ugc-pipeline',
+  'orca-discord-presence',
+  'lacedja-fish-map',
+  'qrcoder',
+  'mediacoder',
+  'ctfd-live-scoreboard',
+  'gh-oauth-helper',
+];
 
 export const impressiveProjectOrder = [
   'fantasy-ctf',
   'd-sports',
+  'datathon-check-in',
   'automotive-security-capstone',
   'nexus-c2',
   'memoryanalysis-powershell',
+  'burpcord',
   'bearhacks-web-portals',
   'ctfd-live-scoreboard',
-  'burpcord',
+  'orca-discord-presence',
+  'ai-ugc-pipeline',
+  'lacedja-fish-map',
+  'link-shortener',
   'hemostat',
   'bearhacks-backend',
-  'link-shortener',
+  'gh-oauth-helper',
   'health-companion',
   'contextual',
   'qrcoder',
@@ -200,11 +215,11 @@ const projectEntries = [
   {
     id: 'd-sports',
     name: 'D-Sports',
-    startDate: '2025-08-01',
-    updatedDate: '2026-05-04',
+    startDate: '2025-05-01',
+    updatedDate: '2026-12-22',
     href: 'https://d-sports.org',
     description:
-      'Sports + blockchain fan engagement platform. Hockey-focused. Pack opening, digital collectibles, crypto wallets, global leaderboards. 100+ users, 3 countries.',
+      'Hockey-focused fan engagement platform: PWA, React Native app, digital collectibles, wallets, and global leaderboards. I wrote 66% of the backend and 77% of the app across 840 merged PRs, then pentested it.',
     linkLabel: 'd-sports.org ↗',
     links: [
       { href: 'https://d-sports.org', label: 'd-sports.org ↗' },
@@ -216,26 +231,65 @@ const projectEntries = [
       alt: 'D-Sports app preview',
     },
     moreInfo: {
-      role: 'CTO / platform builder',
+      role: 'CTO / Lead Software Engineer, Full-Stack & Security',
       status: 'Live sports engagement ecosystem',
       details: [
         'Hockey-focused fan engagement platform spanning a Progressive Web App, marketing site, native mobile app, wallet-enabled digital collectibles, leaderboards, and ',
         { text: 'Mic’d Up live audio rooms', emphasis: 'strong' },
-        '.',
+        '. I threat model new features, then pentest auth, sessions, and REST APIs with Burp Suite and fix the findings in the same codebase.',
       ],
       stats: [
-        { label: 'Ecosystem', value: 'PWA, web, native app, live audio' },
+        { label: 'Commits', value: '66% backend / 77% React Native' },
+        { label: 'Pull requests', value: '840 merged' },
+        { label: 'Native modules', value: '24 Expo modules in Swift + Kotlin' },
+        { label: 'CI', value: '18,000+ tests gated per PR' },
         { label: 'Users', value: '100+ across 3 countries' },
-        { label: 'Collectibles', value: 'pack opening + digital items' },
-        { label: 'Wallets', value: 'on-chain fan engagement' },
-        { label: 'Competition', value: 'global leaderboards' },
       ],
     },
     featured: true,
     tags: [
       { label: 'TypeScript', type: 'ts' },
-      { label: 'blockchain', type: 'web' },
-      { label: 'hockey', type: 'web' },
+      { label: 'React Native', type: 'ts' },
+      { label: 'security', type: 'sec' },
+    ],
+  },
+  {
+    id: 'datathon-check-in',
+    name: 'Datathon Check-In App',
+    startDate: '2026-09-24',
+    endDate: '2026-11-07',
+    updatedDate: '2026-11-07',
+    href: 'https://station.sheridandatathon.com',
+    description:
+      'QR check-in for Sheridan Datathon club events. Fixed all 23 findings from the Station security audit in one merged PR — open redirect, spoofable rate limit, role grants that skipped email verification — then shipped a nonce-based CSP.',
+    linkLabel: 'station ↗',
+    links: [
+      { href: 'https://station.sheridandatathon.com', label: 'station ↗' },
+      { href: 'https://github.com/gdgsheridan/QR-Code', label: 'github ↗' },
+      { href: 'https://github.com/gdgsheridan/QR-Code/pull/11', label: 'audit fix pr ↗' },
+    ],
+    moreInfo: {
+      role: 'Security remediation',
+      status: 'Audit closed, app in production',
+      details: [
+        'QR pass check-in for club events, with door/meal/workshop checkpoints, live attendance, and CSV export. I took the 2026-10-31 Station audit and closed the whole finding set in a single reviewable pull request, including 10 follow-ups, then moved the app to a ',
+        { text: 'nonce-based Content Security Policy', emphasis: 'strong' },
+        '.',
+      ],
+      stats: [
+        { label: 'Findings fixed', value: '23 + 10 follow-ups' },
+        { label: 'Shipped in', value: 'one merged PR' },
+        { label: 'Headline bugs', value: 'open redirect, spoofable rate limit' },
+        { label: 'Access control', value: 'role grants now verify email' },
+        { label: 'CSP', value: 'nonce-based' },
+      ],
+      screenshots: [],
+    },
+    featured: true,
+    tags: [
+      { label: 'TypeScript', type: 'ts' },
+      { label: 'Next.js', type: 'web' },
+      { label: 'security', type: 'sec' },
     ],
   },
   {
@@ -340,7 +394,7 @@ const projectEntries = [
     updatedDate: '2026-04-15',
     href: 'https://github.com/jondmarien/linkcoder',
     description:
-      'Cloudflare Workers link shortener with auth, dashboard, redirect caching, abuse reporting, admin review, and analytics.',
+      'Cloudflare Workers link shortener with auth, dashboard, redirect caching, click analytics, automated link scanning, and an admin review queue for abuse.',
     linkLabel: 'github ↗',
     links: [
       { href: 'https://github.com/jondmarien/linkcoder', label: 'github ↗' },
@@ -513,14 +567,18 @@ const projectEntries = [
     id: 'burpcord',
     name: 'Burpcord',
     startDate: '2025-06-01',
-    updatedDate: '2026-01-15',
+    updatedDate: '2026-05-21',
     href: 'https://github.com/jondmarien/Burpcord',
     description:
-      'BurpSuite extension for Discord rich presence. Shows your active scan target and state in your Discord status. Published to the PortSwigger BApp Store.',
+      'Burp Suite extension for Discord rich presence. Streams live Proxy, Scanner, Intruder, Repeater, and Collaborator activity to your Discord status. Published to the PortSwigger BApp Store.',
     linkLabel: 'bappstore ↗',
+    links: [
+      { href: 'https://github.com/jondmarien/Burpcord', label: 'github ↗' },
+      { href: 'https://portswigger.net/bappstore', label: 'bapp store ↗' },
+    ],
     moreInfo: {
       role: 'Builder / maintainer',
-      status: 'v2.6.0 release',
+      status: 'v2.7.1 · PortSwigger BApp Store',
       details:
         'Burp Suite extension that updates Discord Rich Presence from real-time testing activity across Intercept, Scanner, Proxy, Repeater, Intruder, site map/scope, WebSockets, and Collaborator.',
       stats: [
@@ -769,6 +827,134 @@ const projectEntries = [
     description: 'AoC 2025 solutions written in Go — language learning through competitive algorithmic puzzles.',
     linkLabel: 'github ↗',
     tags: [{ label: 'Go', type: 'go' }],
+  },
+  {
+    id: 'orca-discord-presence',
+    name: 'Rich Presence for Discord',
+    startDate: '2026-09-01',
+    updatedDate: '2026-12-15',
+    href: 'https://github.com/jondmarien/orca-discord-presence',
+    description:
+      'Orca plugin that shows live coding agent activity in Discord: workspace, branch, and agent state, with every field opt-in. 270 installs from the Orca plugin marketplace.',
+    linkLabel: 'plugin ↗',
+    links: [
+      { href: 'https://github.com/jondmarien/orca-discord-presence', label: 'github ↗' },
+      { href: 'https://orca.dev/plugins/jondmarien/orca-discord-presence', label: 'plugin listing ↗' },
+    ],
+    moreInfo: {
+      role: 'Builder / maintainer',
+      status: 'Published · 270 installs',
+      details:
+        'Discord Rich Presence plugin for Orca, feature-detecting host APIs so it keeps working across host releases. Every field is opt-in: nothing about a workspace leaves the machine unless the user enables it.',
+      stats: [
+        { label: 'Installs', value: '270' },
+        { label: 'Runtime', value: 'TypeScript + Bun worker' },
+        { label: 'Privacy', value: 'every field opt-in' },
+        { label: 'Compatibility', value: 'feature-detected host APIs' },
+      ],
+      screenshots: [],
+    },
+    tags: [
+      { label: 'TypeScript', type: 'ts' },
+      { label: 'Discord', type: 'web' },
+      { label: 'plugin', type: 'web' },
+    ],
+  },
+  {
+    id: 'ai-ugc-pipeline',
+    name: 'AI-UGC Pipeline',
+    startDate: '2026-06-01',
+    updatedDate: '2026-12-23',
+    href: 'https://github.com/jondmarien/ai-ugc-pipeline',
+    description:
+      'Pipeline that turns researched security topics into image carousels and narrated video for short-form social, with a human approval gate before anything publishes.',
+    linkLabel: 'github ↗',
+    links: [
+      { href: 'https://github.com/jondmarien/ai-ugc-pipeline', label: 'github ↗' },
+      { href: 'https://aiugc.chron0.tech', label: 'aiugc.chron0.tech ↗' },
+    ],
+    moreInfo: {
+      role: 'Builder',
+      status: 'Active',
+      details: [
+        'Turns researched security topics into image carousels and narrated video. Rendering is programmatic (Remotion + Playwright), and every draft waits for ',
+        { text: 'human approval before publishing', emphasis: 'strong' },
+        ' so nothing ships unchecked.',
+      ],
+      stats: [
+        { label: 'Rendering', value: 'Remotion + Playwright' },
+        { label: 'Output', value: 'image carousels + narrated video' },
+        { label: 'Guardrail', value: 'human approval gate' },
+        { label: 'Topic source', value: 'researched security threats' },
+      ],
+      screenshots: [],
+    },
+    tags: [
+      { label: 'TypeScript', type: 'ts' },
+      { label: 'React', type: 'web' },
+      { label: 'automation', type: 'web' },
+    ],
+  },
+  {
+    id: 'lacedja-fish-map',
+    name: 'Lac Edja Fish Map',
+    startDate: '2026-06-01',
+    updatedDate: '2026-09-22',
+    href: 'https://github.com/jondmarien/LacEdja-FishMap',
+    description:
+      'Installable map app for a family fishing lake: log catches by location, upload photos, and browse offline map tiles.',
+    linkLabel: 'edja.chron0.tech ↗',
+    links: [
+      { href: 'https://github.com/jondmarien/LacEdja-FishMap', label: 'github ↗' },
+      { href: 'https://edja.chron0.tech', label: 'edja.chron0.tech ↗' },
+    ],
+    moreInfo: {
+      role: 'Builder',
+      status: 'Live',
+      details:
+        'Seasonal fish map for Lac Edja, Quebec. Catches are logged against map coordinates with photos attached, and the app is installable with offline map tiles for spots without signal.',
+      stats: [
+        { label: 'Map', value: 'MapLibre + offline tiles' },
+        { label: 'Runtime', value: 'Bun + Vite + Vercel serverless' },
+        { label: 'Data', value: 'PostgreSQL' },
+        { label: 'Install', value: 'PWA' },
+      ],
+      screenshots: [],
+    },
+    tags: [
+      { label: 'TypeScript', type: 'ts' },
+      { label: 'React', type: 'web' },
+      { label: 'maps', type: 'web' },
+    ],
+  },
+  {
+    id: 'gh-oauth-helper',
+    name: 'GitHub OAuth Helper',
+    startDate: '2025-05-01',
+    endDate: '2025-06-18',
+    updatedDate: '2025-06-18',
+    href: 'https://github.com/jondmarien/gh-oauth-helper',
+    description:
+      'Python library and CLI for GitHub OAuth flows, with CSRF state checks and no secrets in code.',
+    linkLabel: 'github ↗',
+    moreInfo: {
+      role: 'Builder',
+      status: 'Published library + CLI',
+      details:
+        'A Python library and command-line tool that walks the GitHub OAuth device and web flows, validating state on every callback so a CSRF attempt cannot complete a grant. Credentials come from the environment, never from source.',
+      stats: [
+        { label: 'Language', value: 'Python' },
+        { label: 'Surfaces', value: 'library + CLI' },
+        { label: 'Guardrail', value: 'CSRF state validation' },
+        { label: 'Secrets', value: 'env only, none in code' },
+      ],
+      screenshots: [],
+    },
+    tags: [
+      { label: 'Python', type: 'py' },
+      { label: 'security', type: 'sec' },
+      { label: 'OAuth', type: 'web' },
+    ],
   },
 ];
 
