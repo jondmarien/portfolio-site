@@ -5,11 +5,12 @@ import { resume } from '../data/resume.js';
 import { ResumeEducation } from './ResumeEducation.jsx';
 
 describe('ResumeEducation', () => {
-  it('renders school and degree information', () => {
+  it('renders school, degree, and December 2025 graduation', () => {
     render(<ResumeEducation education={resume.education} />);
 
-    expect(screen.getByText('Sheridan College - Institute of Technology, Oakville, Canada')).toBeInTheDocument();
+    expect(screen.getByText('Sheridan College — Institute of Technology, Oakville, Canada')).toBeInTheDocument();
     expect(screen.getByText('Honours Bachelor of Information Sciences (Cyber Security)')).toBeInTheDocument();
     expect(screen.getByText('Undergraduate Certificate in Resilience, Ethics, & Adaptation')).toBeInTheDocument();
+    expect(screen.getByText('2021 – Dec 2025')).toBeInTheDocument();
   });
 });

@@ -1,14 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
+import { formatDateRange } from '../lib/formatDateRange.js';
 import { ExternalLink } from './ExternalLink.jsx';
 import { RichText } from './RichText.jsx';
 
 export function ResumeTimeline({ entries }) {
-  const defaultExpandedIds = useMemo(
-    () => entries.flatMap((entry) => (entry.roles[0] ? [entry.roles[0].id] : [])),
-    [entries],
-  );
-  const [expandedRoleIds, setExpandedRoleIds] = useState(() => new Set(defaultExpandedIds));
+  const [expandedRoleIds, setExpandedRoleIds] = useState(() => new Set(entries.flatMap(defaultExpandedRoleIds)));
 
   const toggleRole = (roleId) => {
     setExpandedRoleIds((current) => {
@@ -34,15 +31,12 @@ export function ResumeTimeline({ entries }) {
             ) : (
               <div className="resume-org-name">{entry.organization}</div>
             )}
-            {entry.dateRange ? (
-              <div className="resume-dates">
-                {entry.dateRange.start} – {entry.dateRange.end}
-              </div>
-            ) : null}
+            {entry.dateRange ? <div className="resume-dates">{formatDateRange(entry.dateRange)}</div> : null}
           </div>
           {entry.roles.map((role) => {
             const isExpanded = expandedRoleIds.has(role.id);
-            const roleLabel = formatRoleLabel(role);
+            const roleDateLabel = formatDateRange(role.dateRange);
+            const roleLabel = roleDateLabel ? `${role.title} · ${roleDateLabel}` : role.title;
 
             return (
               <div className={`resume-role ${isExpanded ? 'is-expanded' : ''}`} key={role.id}>
@@ -73,7 +67,6 @@ export function ResumeTimeline({ entries }) {
   );
 }
 
-function formatRoleLabel(role) {
-  const dateSuffix = role.dateRange ? ` · ${role.dateRange.start} – ${role.dateRange.end}` : '';
-  return `${role.title}${dateSuffix}`;
+function defaultExpandedRoleIds(entry) {
+  return entry.roles[0] ? [entry.roles[0].id] : [];
 }

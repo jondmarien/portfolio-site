@@ -1,4 +1,5 @@
 import { ResumeCompetencies } from './ResumeCompetencies.jsx';
+import { ResumeCredentials } from './ResumeCredentials.jsx';
 import { ResumeEducation } from './ResumeEducation.jsx';
 import { ResumeHeader } from './ResumeHeader.jsx';
 import { ResumeSummary } from './ResumeSummary.jsx';
@@ -11,14 +12,17 @@ export function ResumeView({ resume }) {
       <ResumeSubsection title="experience">
         <ResumeTimeline entries={resume.experience} />
       </ResumeSubsection>
-      <ResumeSubsection title="community">
+      <ResumeSubsection title="leadership & community">
         <ResumeSummary crossLinkLabel="see community →" entries={resume.communitySummary} />
       </ResumeSubsection>
-      <ResumeSubsection title="projects">
+      <ResumeSubsection title="selected projects">
         <ResumeSummary crossLinkLabel="see projects →" entries={resume.projectSummary} />
       </ResumeSubsection>
-      <ResumeSubsection title="core competencies">
+      <ResumeSubsection title="technical skills">
         <ResumeCompetencies competencies={resume.competencies} />
+      </ResumeSubsection>
+      <ResumeSubsection title="certifications & awards">
+        <ResumeCredentials credentials={resume.credentials} />
       </ResumeSubsection>
       <ResumeSubsection title="education">
         <ResumeEducation education={resume.education} />

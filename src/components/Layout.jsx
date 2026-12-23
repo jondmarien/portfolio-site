@@ -1,5 +1,5 @@
 import { Sidebar } from './Sidebar.jsx';
-import { MobileFooter } from './MobileFooter.jsx';
+import { SiteFooter } from './SiteFooter.jsx';
 import { ContextMenuProvider } from './ContextMenu.jsx';
 
 export function Layout({ children, profile }) {
@@ -11,7 +11,7 @@ export function Layout({ children, profile }) {
         <Breadcrumb parts={profile.breadcrumb} />
         {children}
       </main>
-      <MobileFooter profile={profile} />
+      <SiteFooter profile={profile} />
     </div>
   );
 }

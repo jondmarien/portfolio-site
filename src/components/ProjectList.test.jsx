@@ -28,7 +28,12 @@ describe('ProjectList', () => {
     fireEvent.click(screen.getByRole('button', { name: `+ show more (${extraProjectCount} projects)` }));
 
     const archiveNames = projects.filter((project) => !project.featured).map((project) => project.name);
-    expect(archiveNames.slice(0, 4)).toEqual(['LinkCoder', 'QRCoder', 'MediaCoder', 'CTFd Live Scoreboard']);
+    expect(archiveNames.slice(0, 4)).toEqual([
+      'Sheridan Datathon Check-In App',
+      'LinkCoder',
+      'QRCoder',
+      'MediaCoder',
+    ]);
     expect(screen.getByText('LinkCoder')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'linkcoder ↗' })).toHaveAttribute('href', 'https://link.chron0.tech');
     expect(screen.getByRole('link', { name: 'qrcoder ↗' })).toHaveAttribute('href', 'https://qrcoder.chron0.tech');
@@ -145,7 +150,7 @@ describe('ProjectList', () => {
       />
     );
 
-    expect(screen.getByText('Aug 2025 - updated May 2026')).toBeInTheDocument();
+    expect(screen.getByText('May 2025 - updated Dec 2026')).toBeInTheDocument();
     expect(screen.getByText('Jan 2025 - Apr 2025')).toBeInTheDocument();
   });
 
@@ -265,17 +270,21 @@ describe('ProjectList', () => {
   it('orders visible flagship projects by technical impressiveness', () => {
     const { container } = render(<ProjectList projects={projects} sortMode="impressive" />);
 
-    expect(projectNames(container).slice(0, 3)).toEqual(['FantasyCTF', 'D-Sports', 'Automotive Security Capstone']);
+    expect(projectNames(container).slice(0, 3)).toEqual(['FantasyCTF', 'D-Sports', 'Burpcord']);
   });
 
   it('orders visible flagship projects by recent activity in both directions', () => {
     const { container, rerender } = render(<ProjectList projects={projects} sortMode="date-desc" />);
 
-    expect(projectNames(container).slice(0, 3)).toEqual(['FantasyCTF', 'D-Sports', 'BearHacks Web Portals']);
+    expect(projectNames(container).slice(0, 3)).toEqual(['D-Sports', 'Burpcord', 'FantasyCTF']);
 
     rerender(<ProjectList projects={projects} sortMode="date-asc" />);
 
-    expect(projectNames(container).slice(0, 3)).toEqual(['Automotive Security Capstone', 'Burpcord', 'Nexus C2']);
+    expect(projectNames(container).slice(0, 3)).toEqual([
+      'Automotive Security Capstone',
+      'Nexus C2',
+      'MemoryAnalysis.Powershell',
+    ]);
   });
 
   it('orders visible flagship projects alphabetically in both directions', () => {
@@ -296,7 +305,7 @@ describe('ProjectList', () => {
 
     const names = projectNames(container);
     expect(names.slice(0, 3)).toEqual(['Automotive Security Capstone', 'BearHacks Web Portals', 'Burpcord']);
-    expect(names.slice(7, 10)).toEqual(['Advent of Code 2025', 'BearHacks Backend', 'Contextual']);
+    expect(names.slice(7, 10)).toEqual(['Advent of Code 2025', 'AI-UGC Pipeline', 'BearHacks Backend']);
   });
 });
 

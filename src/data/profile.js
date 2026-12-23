@@ -43,8 +43,8 @@ export const profile = {
     prompt: 'whoami',
     name: 'Jon Marien',
     alias: '// chrono',
-    tagline: ['CTO @ D-Sports', 'Security Researcher', 'Cybersecurity Graduate'],
-    badges: ['offensive security', 'full-stack TypeScript', 'security engineering'],
+    tagline: ['CTO @ D-Sports', 'Full-Stack Engineer', 'Application Security'],
+    badges: ['builder + breaker', 'full-stack TypeScript', 'application security'],
     media: [
       {
         id: 'personality-photo',
@@ -61,30 +61,30 @@ export const profile = {
     ],
     paragraphs: [
       [
-        'Cybersecurity grad building things at the intersection of sports, crypto, and code. CTO of ',
+        'The fastest way to understand something is to try to break it, so I do both. I lead engineering and security as CTO at ',
         {
           text: 'D-Sports',
           href: 'https://d-sports.org',
         },
-        ' — a hockey-focused fan engagement platform with ',
-        { text: 'digital collectibles', emphasis: 'strong' },
-        ', leaderboards, and on-chain wallets. ',
-        { text: '100+ users across 3 countries', emphasis: 'underline' },
+        ', a hockey fan engagement platform with digital collectibles, leaderboards, and wallets. I wrote ',
+        { text: '66% of the backend and 77% of the React Native app', emphasis: 'strong' },
+        ' across ',
+        { text: '840 merged pull requests', emphasis: 'underline' },
         '.',
       ],
       [
-        'I spend most of my time writing ',
-        { text: 'TypeScript', emphasis: 'strong' },
-        ', breaking things on ',
-        { text: 'TryHackMe and HackTheBox', emphasis: 'italic' },
-        ', and serving as ',
-        { text: 'BearHacks Co-Chair / Dev Lead / Core Organizer', emphasis: 'strong' },
-        ', including the FastAPI/Supabase backend behind the BearHacks portals. I also ',
+        'Then I threat model the next feature, run ',
+        { text: 'Burp Suite', emphasis: 'strong' },
+        ' against auth, sessions, and the REST APIs, and fix what I find in the same codebase. Being on both sides of that is why I can explain why a finding matters, not just that it exists. I also built and published ',
         {
-          text: 'coordinated ISSessions at Sheridan: inter/intra-college events, 20+ Fantasy CTF 2026 challenges, a CTFd live scoreboard',
-          emphasis: 'strong',
+          text: 'Burpcord',
+          href: 'https://portswigger.net/bappstore/b4df2fbd9a9f47468994436e58aa6234',
         },
-        ', and writeups. The alias has been ',
+        ' to the PortSwigger BApp Store, designed ',
+        { text: '22 CTF challenges', emphasis: 'strong' },
+        ' for ISSessions, and co-chaired ',
+        { text: 'BearHacks', emphasis: 'strong' },
+        '. The alias has been ',
         {
           text: 'chrono',
           variant: 'tag',
@@ -103,4 +103,8 @@ export const profile = {
     { id: 'blog', label: 'blog', text: 'quartz.chron0.tech', href: 'https://quartz.chron0.tech', icon: 'blog' },
     { id: 'twitch', label: 'twitch', text: 'sirchronoblaze', href: 'https://twitch.tv/sirchronoblaze', icon: 'twitch' },
   ],
+  repo: {
+    href: 'https://github.com/jondmarien/portfolio-site',
+    label: 'this repo on github',
+  },
 };

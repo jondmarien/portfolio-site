@@ -8,25 +8,36 @@ describe('ResumeTimeline', () => {
   it('renders organization name and role title', () => {
     render(<ResumeTimeline entries={resume.experience} />);
 
-    expect(screen.getByText(/D-Sports \| Transforming the Digital Sports Fan Landscape/)).toBeInTheDocument();
-    expect(screen.getByText(/CTO \(Chief Technology Officer\)/)).toBeInTheDocument();
+    expect(screen.getByText('D-Sports')).toBeInTheDocument();
+    expect(screen.getByText(/Lead Software Engineer, Full-Stack & Security \(CTO\)/)).toBeInTheDocument();
+  });
+
+  it('renders the per-role date range inside each role toggle', () => {
+    render(<ResumeTimeline entries={resume.experience} />);
+
+    expect(
+      screen.getByRole('button', { name: /Lead Software Engineer, Full-Stack & Security \(CTO\).*Oct 2025 – Present/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Senior Project Manager.*Jul 2025 – Oct 2025/ }),
+    ).toBeInTheDocument();
   });
 
   it('renders first bullet text for expanded role', () => {
     render(<ResumeTimeline entries={resume.experience} />);
 
-    expect(screen.getByText(/Founding CTO/)).toBeInTheDocument();
+    expect(screen.getByText(/Set technical direction and lead engineering/)).toBeInTheDocument();
   });
 
   it('expands collapsed role when toggle is clicked', () => {
     render(<ResumeTimeline entries={resume.experience} />);
 
-    const collapsedToggle = screen.getByRole('button', { name: /Senior Project Manager & Security Engineer/i });
+    const collapsedToggle = screen.getByRole('button', { name: /Senior Project Manager/i });
     expect(collapsedToggle).toHaveAttribute('aria-expanded', 'false');
 
     fireEvent.click(collapsedToggle);
 
     expect(collapsedToggle).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText(/Streamlined project workflows and delivery timelines/)).toBeInTheDocument();
+    expect(screen.getByText(/Turned company goals into project plans/)).toBeInTheDocument();
   });
 });

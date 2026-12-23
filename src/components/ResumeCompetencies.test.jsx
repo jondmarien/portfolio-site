@@ -8,8 +8,9 @@ describe('ResumeCompetencies', () => {
   it('renders competency categories and tags', () => {
     render(<ResumeCompetencies competencies={resume.competencies} />);
 
-    expect(screen.getByText('Programming Languages')).toBeInTheDocument();
+    expect(screen.getByText('Languages')).toBeInTheDocument();
     expect(screen.getByText('Python')).toBeInTheDocument();
-    expect(screen.getByText('BSCP (Burp Suite Certified Practitioner) - In progress. Estimated completion May 2026.')).toBeInTheDocument();
+    expect(screen.getByText('Burp Suite')).toBeInTheDocument();
+    expect(screen.getByText('GitHub Actions')).toBeInTheDocument();
   });
 });

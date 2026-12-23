@@ -27,6 +27,8 @@ An austere terminal/editor interface with a stronger evidence hierarchy: dark gr
 - Project rows: read as case files. Preserve sort modes, date labels, details flip, external links, media previews, and archive expansion. Keep external links above the details action for consistent scanning.
 - Security block: emphasize research value with a flatter, sharper panel rather than decorative cyber glow.
 - Community and contact: keep real event assets and contact links; avoid padding with icons or filler copy. Contact links need distinct rest and hover/focus states.
+- Resume: read as a working document, not a landing page. The track switcher is a compact segmented control; the highlight panel uses a single accent rule, tabular stat values, and a short bullet list. Downloads stay as small mono chips, never large CTA buttons.
+- Footer: one shared footer for every viewport, aligned to the content column. It repeats links and contact paths and ends with the `this repo on github` link; keep it quiet, one line of meta, no repeated branding block.
 - Inline tags such as `chrono` should borrow the profile badge texture while preserving their sharper rectangular shape.
 
 ## Motion

@@ -83,10 +83,20 @@ vite.config.js           Vite and Vitest configuration
 
 Most portfolio updates should be data-only changes:
 
-- Update hero, sidebar links, and contact links in `src/data/profile.js`.
+- Update hero, sidebar links, and contact links in `src/data/profile.js`. The footer repo link lives at `profile.repo`.
 - Add or edit projects in `src/data/projects.js`.
 - Add security research/writeups in `src/data/security.js`.
 - Add community and experience entries in `src/data/community.js`.
+- Resume content, resume tracks, and resume PDF paths live in `src/data/resume.js`.
+
+## Resume PDFs
+
+`src/data/resume.js` drives the interactive resume section: a track switcher (`appsec`, `software`, `pentest`, `leadership`), per-track highlight stats, and a download list.
+
+- `/resume/Jon_Marien_Resume.pdf` is the canonical path referenced by SEO metadata, the sitemap, and the `download pdf` action. It must always point at the current default track (currently Application Security).
+- Additional track PDFs live beside it in `public/resume/`. Keep filenames stable so inbound links do not break.
+- Copy PDFs into `public/resume/` byte-for-byte. Do not re-encode or recompress them.
+- When a resume track changes, update `resume.lastUpdated`, the `tracks` entries, `public/sitemap.xml`, and `src/data/seo.js` together.
 
 Projects can be sorted in the UI and may include media, stats, links, and detail copy. Keep project rows evidence-led: use real artifacts, specific metrics, and direct links.
 

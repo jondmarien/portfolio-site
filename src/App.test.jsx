@@ -22,11 +22,11 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'community' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 2, name: 'contact' })).not.toBeInTheDocument();
     const profileBadges = within(screen.getByLabelText('Profile badges')).getAllByText(
-      /offensive security|full-stack typescript|security engineering/i,
+      /builder \+ breaker|full-stack typescript|application security/i,
     );
     expect(profileBadges).toHaveLength(3);
     expect(screen.getByLabelText('Profile badges')).not.toHaveTextContent(/\brun\b/i);
-    expect(screen.getByLabelText('Profile badges')).toHaveTextContent('./offensive security');
+    expect(screen.getByLabelText('Profile badges')).toHaveTextContent('./builder + breaker');
     expect(screen.getByText('It fits.')).toHaveClass('rich-text-accent');
     expect(screen.getByText('chrono')).toHaveClass('inline-tag');
   });
@@ -86,23 +86,35 @@ describe('App', () => {
     expect(aboutLink).not.toHaveAttribute('aria-current');
   });
 
-  it('renders BearHacks backend work in profile and community sections', () => {
+  it('renders BearHacks backend work in community and projects sections', () => {
     render(<App />);
 
-    expect(screen.getByText(/FastAPI\/Supabase backend behind the BearHacks portals/)).toBeInTheDocument();
     expect(screen.getByText('BearHacks Backend')).toBeInTheDocument();
     expect(screen.getByText(/Render-hosted API for BearHacks 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/co-chaired Sheridan's first-ever hybrid hackathon/i)).toBeInTheDocument();
     expect(screen.getByAltText('Portrait of Jon Marien')).toBeInTheDocument();
     expect(screen.getByAltText('ISSessions Fantasy CTF team photo one')).toBeInTheDocument();
   });
 
-  it('renders the resume section with download link and experience content', () => {
+  it('renders the resume section with the resume track switcher and download link', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'resume' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'download pdf' })).toHaveAttribute('href', '/resume/Jon_Marien_Resume.pdf');
-    expect(screen.getByText(/Founding CTO/)).toBeInTheDocument();
+    expect(screen.getByRole('radiogroup', { name: 'Choose resume track' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /download pdf/i })).toHaveAttribute('href', '/resume/Jon_Marien_Resume.pdf');
+    expect(screen.getByText(/Lead Software Engineer, Full-Stack & Security/)).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /see projects/i }).length).toBeGreaterThan(0);
+  });
+
+  it('links to this repository from the site footer', () => {
+    render(<App />);
+
+    const footer = screen.getByRole('contentinfo', { name: /site footer/i });
+    const repoLink = within(footer).getByRole('link', { name: /this repo on github/i });
+
+    expect(repoLink).toHaveAttribute('href', 'https://github.com/jondmarien/portfolio-site');
+    expect(repoLink).toHaveAttribute('target', '_blank');
+    expect(repoLink).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('shows directional cursor classes while wheel scrolling', () => {

@@ -8,25 +8,29 @@ const featuredProjectOrder = [
   'bearhacks-web-portals',
 ];
 
-const archiveProjectOrder = ['link-shortener', 'qrcoder', 'mediacoder', 'ctfd-live-scoreboard'];
+const archiveProjectOrder = ['sheridan-datathon-check-in', 'link-shortener', 'qrcoder', 'mediacoder', 'ctfd-live-scoreboard'];
 
 export const impressiveProjectOrder = [
   'fantasy-ctf',
   'd-sports',
+  'burpcord',
   'automotive-security-capstone',
   'nexus-c2',
   'memoryanalysis-powershell',
   'bearhacks-web-portals',
+  'sheridan-datathon-check-in',
+  'ai-ugc-pipeline',
+  'orca-discord-presence',
   'ctfd-live-scoreboard',
-  'burpcord',
   'hemostat',
   'bearhacks-backend',
   'link-shortener',
-  'health-companion',
+  'lac-edja-fish-map',
   'contextual',
   'qrcoder',
   'mediacoder',
   'dvulndb',
+  'github-oauth-helper',
   'tuneflow',
   'aoc-2025',
 ];
@@ -200,11 +204,11 @@ const projectEntries = [
   {
     id: 'd-sports',
     name: 'D-Sports',
-    startDate: '2025-08-01',
-    updatedDate: '2026-05-04',
+    startDate: '2025-05-01',
+    updatedDate: '2026-12-23',
     href: 'https://d-sports.org',
     description:
-      'Sports + blockchain fan engagement platform. Hockey-focused. Pack opening, digital collectibles, crypto wallets, global leaderboards. 100+ users, 3 countries.',
+      'Hockey fan engagement platform across a PWA and React Native app: digital collectibles, wallets, quests, and global leaderboards. I wrote 66% of the backend and 77% of the mobile app across 840 merged PRs.',
     linkLabel: 'd-sports.org ↗',
     links: [
       { href: 'https://d-sports.org', label: 'd-sports.org ↗' },
@@ -216,26 +220,26 @@ const projectEntries = [
       alt: 'D-Sports app preview',
     },
     moreInfo: {
-      role: 'CTO / platform builder',
-      status: 'Live sports engagement ecosystem',
+      role: 'CTO / Lead Software Engineer, Full-Stack & Security',
+      status: 'Live sports engagement platform',
       details: [
         'Hockey-focused fan engagement platform spanning a Progressive Web App, marketing site, native mobile app, wallet-enabled digital collectibles, leaderboards, and ',
         { text: 'Mic’d Up live audio rooms', emphasis: 'strong' },
-        '.',
+        '. I set technical direction across web, mobile, and infrastructure, then threat model and penetration test the same surfaces I ship.',
       ],
       stats: [
-        { label: 'Ecosystem', value: 'PWA, web, native app, live audio' },
         { label: 'Users', value: '100+ across 3 countries' },
-        { label: 'Collectibles', value: 'pack opening + digital items' },
-        { label: 'Wallets', value: 'on-chain fan engagement' },
-        { label: 'Competition', value: 'global leaderboards' },
+        { label: 'Commits authored', value: '66% backend / 77% React Native' },
+        { label: 'Merged PRs', value: '840' },
+        { label: 'Expo native modules', value: '24 in Swift and Kotlin' },
+        { label: 'CI gate', value: '18,000+ tests per pull request' },
       ],
     },
     featured: true,
     tags: [
       { label: 'TypeScript', type: 'ts' },
-      { label: 'blockchain', type: 'web' },
-      { label: 'hockey', type: 'web' },
+      { label: 'React Native', type: 'web' },
+      { label: 'security', type: 'sec' },
     ],
   },
   {
@@ -303,13 +307,13 @@ const projectEntries = [
     startDate: '2026-01-15',
     endDate: '2026-04-26',
     updatedDate: '2026-04-26',
-    href: 'https://github.com/jondmarien/bearhacks-backend',
+    href: 'https://api.bearhacks.com',
     description:
       'FastAPI backend for BearHacks 2026. Supabase auth/database, QR claiming, hacker profiles, social networking, admin tools, email campaigns, wallet passes, and boba/momo ordering APIs.',
-    linkLabel: 'github ↗',
+    linkLabel: 'backend api ↗',
     links: [
-      { href: 'https://github.com/jondmarien/bearhacks-backend', label: 'github ↗' },
       { href: 'https://api.bearhacks.com', label: 'backend api ↗' },
+      { href: 'https://github.com/jondmarien/bearhacks-web-portals', label: 'portals repo ↗' },
     ],
     moreInfo: {
       role: 'Backend Lead / Dev Lead',
@@ -331,6 +335,43 @@ const projectEntries = [
       { label: 'Python', type: 'py' },
       { label: 'FastAPI', type: 'web' },
       { label: 'Supabase', type: 'web' },
+    ],
+  },
+  {
+    id: 'sheridan-datathon-check-in',
+    name: 'Sheridan Datathon Check-In App',
+    startDate: '2026-10-01',
+    endDate: '2026-10-31',
+    updatedDate: '2026-10-31',
+    href: 'https://github.com/gdgsheridan/QR-Code/pull/11',
+    description:
+      'Check-in app for the Sheridan Datathon. Fixed all 23 findings from a security audit in one merged pull request, including an open redirect, a spoofable rate limit, and role grants that skipped email verification.',
+    linkLabel: 'audit fix PR ↗',
+    links: [
+      { href: 'https://github.com/gdgsheridan/QR-Code/pull/11', label: 'audit fix PR ↗' },
+      { href: 'https://station.sheridandatathon.com/', label: 'station app ↗' },
+    ],
+    moreInfo: {
+      role: 'Security auditor / remediation engineer',
+      status: '23/23 audit findings fixed',
+      details: [
+        'Audited the Next.js and Supabase check-in app, then shipped the remediation in one merged pull request against the GDG Sheridan repo: ',
+        { text: 'an open redirect, a spoofable rate limit, account enumeration, and role grants that skipped email verification', emphasis: 'strong' },
+        ', plus a move to a nonce-based Content Security Policy.',
+      ],
+      stats: [
+        { label: 'Findings fixed', value: '23, plus 10 follow-ups' },
+        { label: 'Headline bugs', value: 'open redirect, spoofable rate limit' },
+        { label: 'Auth', value: 'role grants now require verified email' },
+        { label: 'Hardening', value: 'nonce-based CSP' },
+        { label: 'Stack', value: 'Next.js + TypeScript + Supabase' },
+      ],
+      screenshots: [],
+    },
+    tags: [
+      { label: 'TypeScript', type: 'ts' },
+      { label: 'security', type: 'sec' },
+      { label: 'Next.js', type: 'web' },
     ],
   },
   {
@@ -513,17 +554,21 @@ const projectEntries = [
     id: 'burpcord',
     name: 'Burpcord',
     startDate: '2025-06-01',
-    updatedDate: '2026-01-15',
-    href: 'https://github.com/jondmarien/Burpcord',
-    description:
-      'BurpSuite extension for Discord rich presence. Shows your active scan target and state in your Discord status. Published to the PortSwigger BApp Store.',
+    updatedDate: '2026-09-22',
+    href: 'https://portswigger.net/bappstore/b4df2fbd9a9f47468994436e58aa6234',    description:
+      'Burp Suite extension for Discord rich presence, published in the PortSwigger BApp Store. Streams live Proxy, Scanner, Intruder, Repeater, and Collaborator activity to your Discord status.',
     linkLabel: 'bappstore ↗',
+    links: [
+      { href: 'https://portswigger.net/bappstore/b4df2fbd9a9f47468994436e58aa6234', label: 'bappstore ↗' },
+      { href: 'https://github.com/jondmarien/Burpcord', label: 'github ↗' },
+    ],
     moreInfo: {
       role: 'Builder / maintainer',
-      status: 'v2.6.0 release',
+      status: 'PortSwigger BApp Store',
       details:
         'Burp Suite extension that updates Discord Rich Presence from real-time testing activity across Intercept, Scanner, Proxy, Repeater, Intruder, site map/scope, WebSockets, and Collaborator.',
       stats: [
+        { label: 'Distribution', value: 'PortSwigger BApp Store' },
         { label: 'Platform', value: 'Burp Suite Montoya API' },
         { label: 'Runtime', value: 'Java 21 + Gradle ShadowJar' },
         { label: 'Reliability', value: 'retry backoff + reload RPC button' },
@@ -539,31 +584,127 @@ const projectEntries = [
     ],
   },
   {
-    id: 'health-companion',
-    name: 'Health Companion',
-    startDate: '2026-02-01',
-    updatedDate: '2026-03-01',
-    href: 'https://github.com/jondmarien/Health-Companion-Plan',
+    id: 'ai-ugc-pipeline',
+    name: 'AI-UGC Pipeline',
+    startDate: '2026-06-01',
+    updatedDate: '2026-10-01',
+    href: 'https://github.com/jondmarien/ai-ugc-pipeline',
     description:
-      'Personal health app monorepo. Expo Router mobile app (iOS/Android/Web) + Express API + PostgreSQL + Drizzle ORM. pnpm workspace with generated OpenAPI types and React Native client.',
+      'Pipeline that turns researched security topics into image carousels and narrated video, with human approval before publishing. Real threats, real tools, no fake panic.',
     linkLabel: 'github ↗',
+    links: [
+      { href: 'https://github.com/jondmarien/ai-ugc-pipeline', label: 'github ↗' },
+      { href: 'https://aiugc.chron0.tech', label: 'aiugc.chron0.tech ↗' },
+    ],
     moreInfo: {
-      role: 'Builder',
-      status: 'Active personal app',
+      role: 'Builder / maintainer',
+      status: 'Live pipeline',
       details:
-        'pnpm workspace for a health companion mobile app and API, with modular Expo Router screens, Express route/service/repository layers, generated OpenAPI clients, and synced health logs.',
+        'TypeScript pipeline that researches a security topic, writes a script, renders carousel frames and narrated video with Remotion, and holds every asset for human approval before it publishes.',
       stats: [
-        { label: 'Mobile', value: 'Expo Router for iOS/Android/Web' },
-        { label: 'API', value: 'Express + Zod contracts' },
-        { label: 'Database', value: 'PostgreSQL + Drizzle' },
-        { label: 'Offline UX', value: 'MMKV cache + sync endpoints' },
+        { label: 'Render', value: 'Remotion image and video' },
+        { label: 'Automation', value: 'Playwright capture + approval gate' },
+        { label: 'Topic sourcing', value: 'researched security topics only' },
+        { label: 'Output', value: 'carousels + narrated video' },
       ],
       screenshots: [],
     },
     tags: [
       { label: 'TypeScript', type: 'ts' },
-      { label: 'mobile', type: 'web' },
-      { label: 'Expo', type: 'web' },
+      { label: 'security', type: 'sec' },
+      { label: 'Remotion', type: 'web' },
+    ],
+  },
+  {
+    id: 'lac-edja-fish-map',
+    name: 'Lac Edja Fish Map',
+    startDate: '2026-06-01',
+    updatedDate: '2026-09-22',
+    href: 'https://github.com/jondmarien/LacEdja-FishMap',
+    description:
+      'Installable map app for a family to log catches by location, with photo upload and offline map tiles. Bun + Vite on Vercel serverless.',
+    linkLabel: 'github ↗',
+    links: [
+      { href: 'https://github.com/jondmarien/LacEdja-FishMap', label: 'github ↗' },
+      { href: 'https://edja.chron0.tech', label: 'edja.chron0.tech ↗' },
+    ],
+    moreInfo: {
+      role: 'Builder',
+      status: 'Live for the family',
+      details:
+        'Seasonal fish map for Lac Edja, Quebec. Installable PWA with MapLibre tiles that work offline, catch logging by location, and photo upload.',
+      stats: [
+        { label: 'Maps', value: 'MapLibre + offline tiles' },
+        { label: 'Runtime', value: 'Bun + Vite + Vercel serverless' },
+        { label: 'Data', value: 'PostgreSQL' },
+        { label: 'Install', value: 'installable PWA' },
+      ],
+      screenshots: [],
+    },
+    tags: [
+      { label: 'TypeScript', type: 'ts' },
+      { label: 'maps', type: 'web' },
+      { label: 'PWA', type: 'web' },
+    ],
+  },
+  {
+    id: 'orca-discord-presence',
+    name: 'Orca Discord Presence',
+    startDate: '2026-09-01',
+    updatedDate: '2026-12-15',
+    href: 'https://github.com/jondmarien/orca-discord-presence',
+    description:
+      'Published Orca plugin (270 installs) that shows live coding agent activity in Discord, with every field opt-in.',
+    linkLabel: 'orca plugins ↗',
+    links: [
+      { href: 'https://orca.dev/plugins/jondmarien/orca-discord-presence', label: 'orca plugins ↗' },
+      { href: 'https://github.com/jondmarien/orca-discord-presence', label: 'github ↗' },
+    ],
+    moreInfo: {
+      role: 'Builder / maintainer',
+      status: '270 installs on the Orca plugin directory',
+      details:
+        'Discord Rich Presence companion for the Orca agent workspace. Shows workspace, branch, and agent state, and every field is opt-in so nothing leaks by default.',
+      stats: [
+        { label: 'Installs', value: '270' },
+        { label: 'Distribution', value: 'orca.dev plugin directory' },
+        { label: 'Privacy', value: 'every field opt-in' },
+        { label: 'Runtime', value: 'TypeScript + Bun' },
+      ],
+      screenshots: [],
+    },
+    tags: [
+      { label: 'TypeScript', type: 'ts' },
+      { label: 'Discord', type: 'web' },
+      { label: 'plugin', type: 'web' },
+    ],
+  },
+  {
+    id: 'github-oauth-helper',
+    name: 'GitHub OAuth Helper',
+    startDate: '2025-05-01',
+    updatedDate: '2025-05-31',
+    href: 'https://github.com/jondmarien/gh-oauth-helper',
+    description:
+      'Python library and command-line tool for GitHub OAuth flows, with CSRF state checks and no secrets in code.',
+    linkLabel: 'github ↗',
+    moreInfo: {
+      role: 'Builder',
+      status: 'Library + CLI',
+      details:
+        'Local GitHub OAuth helper for scripts and CLIs: browser-based authorization code flow, CSRF state validation, and token handling that keeps secrets out of the source tree.',
+      stats: [
+        { label: 'Language', value: 'Python' },
+        { label: 'Surface', value: 'library + CLI' },
+        { label: 'Security', value: 'CSRF state checks' },
+        { label: 'Secrets', value: 'no secrets in code' },
+      ],
+      screenshots: [],
+    },
+    tags: [
+      { label: 'Python', type: 'py' },
+      { label: 'security', type: 'sec' },
+      { label: 'OAuth', type: 'web' },
     ],
   },
   {
@@ -578,8 +719,8 @@ const projectEntries = [
     linkLabel: 'github ↗',
     links: [
       { href: 'https://github.com/jondmarien/ctfd-live-scoreboard', label: 'github ↗' },
-      { href: 'https://scoreboard.issessions.ca/fantasy-ctf', label: 'fantasy ctf ↗' },
-      { href: 'https://scoreboard.issessions.ca/', label: 'scoreboard ↗' },
+      { href: 'https://ctf.chron0.tech/scoreboard', label: 'fantasy ctf ↗' },
+      { href: 'https://ctf.chron0.tech', label: 'ctf site ↗' },
     ],
     logo: {
       src: new URL('../../assets/raw/logos/issessions.svg', import.meta.url).href,

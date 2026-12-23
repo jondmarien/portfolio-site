@@ -38,6 +38,15 @@ export const securityResearch = [
     impact: 'Demonstrates end-to-end attack-path reasoning from reconnaissance through privilege escalation.',
   },
   {
+    id: 'datathon-audit',
+    title: 'Sheridan Datathon Check-In Audit — 23 Findings Fixed',
+    href: 'https://github.com/gdgsheridan/QR-Code/pull/11',
+    type: 'AUDIT',
+    typeClass: 'cve',
+    description: 'Open redirect, spoofable rate limit, and role grants that skipped email verification — all fixed in one merged pull request.',
+    impact: 'A full audit-to-remediation cycle on a live event app: findings, fixes, and a nonce-based CSP in the same PR.',
+  },
+  {
     id: 'portswigger-bscp',
     title: 'PortSwigger BSCP Labs',
     href: 'https://quartz.chron0.tech/tags/bscp',
@@ -45,6 +54,15 @@ export const securityResearch = [
     typeClass: 'ctf',
     description: 'Web security labs — SQLi, XSS, SSRF, access control, business logic flaws.',
     impact: 'Documents repeated practice across the web vulnerability classes most relevant to application security.',
+  },
+  {
+    id: 'burpcord-bapp-store',
+    title: 'Burpcord in the PortSwigger BApp Store',
+    href: 'https://portswigger.net/bappstore/b4df2fbd9a9f47468994436e58aa6234',
+    type: 'TOOL',
+    typeClass: 'tool',
+    description: 'Open-source Burp Suite extension that streams live Proxy, Scanner, Intruder, Repeater, and Collaborator activity to Discord.',
+    impact: 'Shipped tooling that other testers install from PortSwigger, not just a lab exercise.',
   },
   {
     id: 'chrono-cyber-chronicles',

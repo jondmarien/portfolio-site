@@ -15,10 +15,11 @@ Content is data-driven so projects, security research, community entries, media,
 ## Main Sections
 
 - About: `whoami`, current focus, highlighted proof points, and profile badges.
-- Security research: CVEs, CTF writeups, labs, and blog links.
+- Security research: CVEs, audits, CTF writeups, labs, and blog links.
 - Projects: sortable case-file style project rows, details flips, links, and media previews.
 - Community: hackathons, clubs, events, and leadership work.
-- Contact: email and social links with visible hover/focus affordances.
+- Resume: an interactive resume with a role-track switcher (appsec, software, pentest, leadership), per-track highlights, and direct PDF downloads.
+- Footer: links, contact paths, and a link back to this repository.
 
 ## Scripts
 

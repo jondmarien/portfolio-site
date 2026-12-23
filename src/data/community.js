@@ -16,7 +16,9 @@ export const community = [
     description: [
       "Co-organized Sheridan College's first-ever ",
       { text: 'hybrid hackathon', emphasis: 'strong' },
-      ', BearHacks 2025 (in 4 weeks!), then helped run BearHacks 2026 as Dev Lead and core organizer, including the attendee/admin portals and backend API.',
+      ', BearHacks 2025 (in under 4 weeks!), then returned as Dev Lead and core organizer for BearHacks 2026, building the attendee/admin portals and the FastAPI + Supabase backend that served ',
+      { text: '200+ hackers', emphasis: 'strong' },
+      '.',
     ],
     media: {
       src: bearhacksTeamPicture,
@@ -37,11 +39,11 @@ export const community = [
   {
     id: 'issessions-ctf',
     name: 'ISSessions',
-    role: 'Former Club Coordinator — ISSessions, Sheridan College',
+    role: 'Club Coordinator & Executive Producer — ISSessions, Sheridan College',
     description: [
-      'Ran the inter and intra-college events for the ISSessions security club while at Sheridan. Published ',
-      { text: '20+ challenges', emphasis: 'strong' },
-      ' for the 2026 Fantasy CTF. Built and maintained the live scoreboard tool (CTFd API) and published challenge writeups at quartz.chron0.tech.',
+      'Ran the inter and intra-college events for the ISSessions security club while at Sheridan, representing it at intercollegiate forums. Designed and deployed ',
+      { text: '22 challenges across 6 categories', emphasis: 'strong' },
+      ' for the 2026 Fantasy CTF, including a full LLM security category. Built and maintained the live scoreboard tool (CTFd API) and published challenge writeups at quartz.chron0.tech.',
     ],
     media: [
       {

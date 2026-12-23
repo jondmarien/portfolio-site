@@ -22,6 +22,7 @@ Terminal-native, exacting, quietly intense. The voice should be direct and evide
 
 ## Identity Anchors
 
+- Builder and breaker in one voice: the same page should show shipped product metrics and the security work that tests them.
 - `~/chrono`, `whoami`, hash-section headers, and path-like breadcrumbs.
 - Dark editor surfaces with restrained purple and teal accents.
 - Monospace chrome, concise command-like labels, and real project/security/community assets.
