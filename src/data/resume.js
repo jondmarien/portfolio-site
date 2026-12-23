@@ -428,6 +428,7 @@ export const resume = {
         ],
       ],
       crossLink: '#security',
+      crossLinkLabel: 'see security research →',
     },
     {
       id: 'nexus-c2',

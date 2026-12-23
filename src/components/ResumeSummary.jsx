@@ -30,7 +30,7 @@ export function ResumeSummary({ crossLinkLabel, entries }) {
           ) : null}
           {entry.crossLink ? (
             <a className="resume-crosslink text-link" href={entry.crossLink}>
-              {crossLinkLabel}
+              {entry.crossLinkLabel ?? crossLinkLabel}
             </a>
           ) : null}
         </article>

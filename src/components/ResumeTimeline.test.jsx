@@ -45,4 +45,27 @@ describe('ResumeTimeline', () => {
       'false',
     );
   });
+
+  it('does not repeat the org date range on a role without its own dates', () => {
+    render(<ResumeTimeline entries={resume.experience} />);
+
+    // Hackalyst's only role has no role-level dateRange, so "Jun 2025 – Apr 2026" must
+    // appear once in the header and not again on the role toggle.
+    const hackalystToggle = screen.getByRole('button', { name: /Lead Security Engineer \(Pro Bono\)/i });
+    expect(hackalystToggle).not.toHaveTextContent('Jun 2025 – Apr 2026');
+    expect(hackalystToggle).toHaveTextContent('Mississauga, ON');
+    expect(screen.getAllByText('Jun 2025 – Apr 2026')).toHaveLength(1);
+  });
+
+  it('shows role-level dates when they narrow the org range', () => {
+    render(<ResumeTimeline entries={resume.experience} />);
+
+    const ctoToggle = screen.getByRole('button', {
+      name: /Lead Software Engineer, Full-Stack & Security \(CTO\)/i,
+    });
+
+    expect(ctoToggle).toHaveTextContent('Oct 2025 – Present');
+    expect(ctoToggle).toHaveTextContent('Remote');
+    expect(screen.getByText('May 2025 – Present')).toBeInTheDocument();
+  });
 });

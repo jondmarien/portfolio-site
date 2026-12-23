@@ -26,4 +26,13 @@ describe('ResumeView', () => {
     expect(screen.getByText(/all 23 findings from a security audit/)).toBeInTheDocument();
     expect(screen.getByText('expected Feb 2027')).toBeInTheDocument();
   });
+
+  it('labels the security-research cross-link for what it actually opens', () => {
+    render(<ResumeView resume={resume} />);
+
+    const securityLink = screen.getByRole('link', { name: /see security research/i });
+
+    expect(securityLink).toHaveAttribute('href', '#security');
+    expect(screen.getAllByRole('link', { name: /^see projects →$/ }).length).toBeGreaterThan(0);
+  });
 });

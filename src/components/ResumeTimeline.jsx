@@ -39,7 +39,11 @@ export function ResumeTimeline({ entries }) {
           </div>
           {entry.roles.map((role) => {
             const isExpanded = expandedRoleIds.has(role.id);
-            const roleDateRange = formatDateRange(role.dateRange ?? entry.dateRange);
+            const orgDateRange = formatDateRange(entry.dateRange);
+            const roleDateRange = formatDateRange(role.dateRange);
+            // Only show a role's own dates when they narrow the org range; otherwise the
+            // header already states them and repeating reads as a duplicate.
+            const showsRoleDates = roleDateRange && roleDateRange !== orgDateRange;
 
             return (
               <div className={`resume-role ${isExpanded ? 'is-expanded' : ''}`} key={role.id}>
@@ -51,7 +55,7 @@ export function ResumeTimeline({ entries }) {
                 >
                   <span className="resume-role-title">{role.title}</span>
                   <span className="resume-role-meta">
-                    {roleDateRange ? <span className="resume-role-dates">{roleDateRange}</span> : null}
+                    {showsRoleDates ? <span className="resume-role-dates">{roleDateRange}</span> : null}
                     {role.location ? <span className="resume-role-location">{role.location}</span> : null}
                   </span>
                 </button>
